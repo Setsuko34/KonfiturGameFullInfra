@@ -141,7 +141,7 @@ parent suffit et l'override ne sert plus que de plancher anti-régression.
 
 ## 3. Mise à jour Next.js
 
-**Version actuelle :** 16.4.3
+**Version actuelle :** 16.4.5
 
 ### Mise à jour mineure ou patch (16.x.y → 16.x.z)
 
@@ -778,7 +778,7 @@ bash scripts/deploy-frontend.sh "$PWD" build
 
 | Composant | Version actuelle | Fichier de référence |
 |-----------|-----------------|---------------------|
-| Next.js | 16.4.3 | `frontend/package.json` |
+| Next.js | 16.4.5 | `frontend/package.json` |
 | SDK `appwrite` (npm) | 23.0.0 | `frontend/package.json` |
 | SDK `node-appwrite` (npm) | 22.1.3 | `frontend/package.json` |
 | Playwright (`@playwright/test`) | 1.50.x | `frontend/package.json` |
