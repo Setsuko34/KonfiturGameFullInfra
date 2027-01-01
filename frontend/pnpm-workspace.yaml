@@ -18,9 +18,18 @@ overrides:
   # `^4.3.2` et non `>=4.3.2` : le correctif de GHSA-2883-xcg3-v3hh vit dans la
   # ligne 4.x, alors que la dernière js-yaml est une 5.x, un majeur qu'aucun
   # consommateur de l'arbre (eslintrc) n'a validé.
-  "js-yaml@>=4.0.0 <4.3.2": "^4.3.2"
-  # vite (via vitest / plugin-react) : launch-editor et server.fs.allow, corrigés en 6.4.4.
-  "vite@<6.4.4": "^6.4.4"
+  "js-yaml@>=4.0.0 <4.3.3": "^4.3.3"
+  # vite (via vitest / plugin-react) : exécution de code à distance sur serveur de dev
+  # exposé au réseau, corrigée en 6.4.6.
+  "vite@<6.4.6": "^6.4.6"
+  # cross-spawn (via eslint) : injection de commande sous Windows, corrigée en 7.1.1.
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+  # semver : ReDoS à l'analyse des plages, corrigé en 6.3.2 et 7.8.6 selon la ligne.
+  "semver@>=6.0.0 <6.3.2": "^6.3.2"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  # minimatch (via typescript-estree) : escape() incorrect. Aucun correctif en 10.x,
+  # d'où un saut de majeur ; la ligne 3.x n'est pas visée par l'avis.
+  "minimatch@>=7.4.0 <11.0.8": "^11.0.8"
   # zod (via eslint-config-next) : épuisement mémoire, corrigé en 4.6.6.
   "zod@<4.6.6": "^4.6.6"
 

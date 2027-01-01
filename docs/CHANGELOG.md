@@ -30,6 +30,32 @@ _Aucun changement en attente._
 
 ---
 
+## v1.2.2 — 2027-01-01 — Sécurité des dépendances
+
+### Sécurité des dépendances
+
+Vingt alertes Dependabot ouvertes (#97 à #116), dont une CRITICAL sur vite.
+
+- **Next.js 16.4.3 → 16.4.5** (et `eslint-config-next` aligné), alertes #97 à #110 : fuites et
+  empoisonnement de cache (`use cache`, fallback shells), divulgation entre clients sur un
+  Next auto-hébergé, exposition de cookie HttpOnly, contournement du rejet SVG par
+  l'optimiseur d'images (MEDIUM). Seul correctif de cette série qui touche la production
+- **vite 6.4.5 → 6.4.6** (alerte #115, CRITICAL) : exécution de code à distance sur un serveur
+  de dev exposé au réseau ; développement uniquement
+- **cross-spawn 7.0.6 → 7.1.x** (alertes #111 et #113, HIGH) : injection d'arguments et de
+  commandes sous Windows ; transitive d'eslint
+- **semver 6.3.2 et 7.8.6** (alertes #114 et #116, ReDoS) : override par ligne majeure
+- **js-yaml 4.3.3** (HIGH, consommation de ressources) : remonté par `pnpm audit`, sans alerte
+  Dependabot à ce jour ; plancher de l'override relevé
+- **minimatch 10.2.5 → 11.x** (alerte #112) : aucun correctif en 10.x. Saut de majeur forcé sur
+  la transitive de `typescript-estree`, validé par le lint ; il ajoute la dépendance
+  `@isaacs/nonrecursive-glob-match`, du même auteur
+
+**À vérifier au déploiement :** santé du frontend et affichage des images après
+`scripts/deploy-frontend.sh`, le rollback restant une bascule de `FRONTEND_TAG`.
+
+---
+
 ## v1.2.1 — 2026-10-29 — Sécurité des dépendances et alias d'image automatique
 
 > **Pourquoi un incrément CORRECTIF :** même critère que la v1.1.1 : aucune fonctionnalité
