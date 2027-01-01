@@ -32,11 +32,6 @@ _Aucun changement en attente._
 
 ## v1.2.2 — 2027-01-01 — Sécurité des dépendances
 
-> **Pourquoi un incrément CORRECTIF :** même critère que la v1.2.1 : aucune fonctionnalité
-> nouvelle n'est livrée à l'utilisateur, seules les dépendances sont mises à jour pour des
-> avis de sécurité. Type-check, lint, les 361 tests et `next build` passent, et `pnpm audit`
-> ne rapporte plus aucune vulnérabilité.
-
 ### Sécurité des dépendances
 
 Vingt alertes Dependabot ouvertes (#97 à #116), dont une CRITICAL sur vite.
